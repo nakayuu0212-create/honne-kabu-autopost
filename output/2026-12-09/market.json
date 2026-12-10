@@ -1,0 +1,186 @@
+{
+  "skip": false,
+  "us_date": "2026-12-09",
+  "jp_session": "2026-12-10",
+  "indices": [
+    {
+      "symbol": "^DJI",
+      "name": "NYダウ",
+      "close": 50735.171875,
+      "prev": 50738.80078125,
+      "unit": "",
+      "digits": 0,
+      "change": -3.6289,
+      "pct": -0.01
+    },
+    {
+      "symbol": "^GSPC",
+      "name": "S&P500",
+      "close": 7258.06982421875,
+      "prev": 7257.080078125,
+      "unit": "",
+      "digits": 0,
+      "change": 0.9897,
+      "pct": 0.01
+    },
+    {
+      "symbol": "^IXIC",
+      "name": "ナスダック",
+      "close": 24063.380859375,
+      "prev": 24026.109375,
+      "unit": "",
+      "digits": 0,
+      "change": 37.2715,
+      "pct": 0.16
+    },
+    {
+      "symbol": "^SOX",
+      "name": "SOX指数",
+      "close": 9228.1396484375,
+      "prev": 8933.8203125,
+      "unit": "",
+      "digits": 0,
+      "change": 294.3193,
+      "pct": 3.29
+    },
+    {
+      "symbol": "^VIX",
+      "name": "VIX恐怖指数",
+      "close": 21.260000228881836,
+      "prev": 20.729999542236328,
+      "unit": "",
+      "digits": 2,
+      "change": 0.53,
+      "pct": 2.56
+    },
+    {
+      "symbol": "^TNX",
+      "name": "米10年金利",
+      "close": 4.936999797821045,
+      "prev": 5.004000186920166,
+      "unit": "%",
+      "digits": 3,
+      "change": -0.067,
+      "pct": -1.34
+    },
+    {
+      "symbol": "JPY=X",
+      "name": "ドル円",
+      "close": 161.18800354003906,
+      "prev": 160.73399353027344,
+      "unit": "円",
+      "digits": 2,
+      "change": 0.454,
+      "pct": 0.28
+    },
+    {
+      "symbol": "CL=F",
+      "name": "WTI原油",
+      "close": 82.51000213623047,
+      "prev": 82.01000213623047,
+      "unit": "$",
+      "digits": 2,
+      "change": 0.5,
+      "pct": 0.61
+    },
+    {
+      "symbol": "GC=F",
+      "name": "金先物",
+      "close": 3801.199951171875,
+      "prev": 3801.800048828125,
+      "unit": "$",
+      "digits": 0,
+      "change": -0.6001,
+      "pct": -0.02
+    },
+    {
+      "symbol": "BTC-USD",
+      "name": "ビットコイン",
+      "close": 48285.05859375,
+      "prev": 50420.12890625,
+      "unit": "$",
+      "digits": 0,
+      "change": -2135.0703,
+      "pct": -4.23
+    }
+  ],
+  "stocks": [
+    {
+      "symbol": "NVDA",
+      "name": "エヌビディア",
+      "close": 132.82000732421875,
+      "prev": 129.86000061035156,
+      "unit": "$",
+      "digits": 2,
+      "change": 2.96,
+      "pct": 2.28
+    },
+    {
+      "symbol": "AAPL",
+      "name": "アップル",
+      "close": 352.2699890136719,
+      "prev": 354.04998779296875,
+      "unit": "$",
+      "digits": 2,
+      "change": -1.78,
+      "pct": -0.5
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "アルファベット",
+      "close": 282.5400085449219,
+      "prev": 284.54998779296875,
+      "unit": "$",
+      "digits": 2,
+      "change": -2.01,
+      "pct": -0.71
+    },
+    {
+      "symbol": "AMZN",
+      "name": "アマゾン",
+      "close": 257.54998779296875,
+      "prev": 259.42999267578125,
+      "unit": "$",
+      "digits": 2,
+      "change": -1.88,
+      "pct": -0.72
+    },
+    {
+      "symbol": "META",
+      "name": "メタ",
+      "close": 651.1699829101562,
+      "prev": 660.6199951171875,
+      "unit": "$",
+      "digits": 2,
+      "change": -9.45,
+      "pct": -1.43
+    },
+    {
+      "symbol": "MSFT",
+      "name": "マイクロソフト",
+      "close": 457.8900146484375,
+      "prev": 476.8800048828125,
+      "unit": "$",
+      "digits": 2,
+      "change": -18.99,
+      "pct": -3.98
+    },
+    {
+      "symbol": "TSLA",
+      "name": "テスラ",
+      "close": 349.0199890136719,
+      "prev": 364.70001220703125,
+      "unit": "$",
+      "digits": 2,
+      "change": -15.68,
+      "pct": -4.3
+    }
+  ],
+  "nikkei": {
+    "close": 59814.04,
+    "close_date": "2026-12-10",
+    "futures": 60090.0,
+    "gap": 276.0,
+    "gap_pct": 0.46
+  }
+}

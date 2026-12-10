@@ -1,0 +1,55 @@
+name: 毎朝の下書き作成
+on:
+  schedule:
+    # 日本時間 火〜土 6:15（NY引け後）。GitHubの定時実行は10〜30分遅れることがある
+    - cron: "15 21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mock:
+        description: "Claudeを呼ばずダミー文章で作る（見た目確認用）"
+        type: boolean
+        default: false
+      force:
+        description: "米国休場判定を無視して作る"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: generate
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/output
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: 日本語フォント
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: 生成
+        id: gen
+        run: python -m src.main generate ${{ inputs.mock && '--mock' || '' }} ${{ inputs.force && '--force' || '' }}
+      - name: 画像をコミット（公開URLにするため）
+        if: steps.gen.outputs.date != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/${{ steps.gen.outputs.date }}
+          git commit -m "draft ${{ steps.gen.outputs.date }}" && git push
+      - name: 承認用Issueを作る
+        if: steps.gen.outputs.date != ''
+        run: |
+          gh label create pending-post --color FBCA04 --description "投稿待ち" 2>/dev/null || true
+          python scripts/make_issue_body.py ${{ steps.gen.outputs.date }} > body.md
+          gh issue create --title "[投稿承認] ${{ steps.gen.outputs.date }}" --label pending-post --body-file body.md --assignee ${{ github.repository_owner }}

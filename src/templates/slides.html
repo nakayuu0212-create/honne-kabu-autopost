@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #FFF7EA; --ink: #15213B; --sub: #5B6478; --line: #E7DCC8;
+    --up: #E0393E; --down: #2E6BD9; --flat: #8A8F9C; --gold: #F2A900; --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  h1, h2, .jp-head, .hd, .bd, .sub, .summary { word-break: auto-phrase; }
+  body { background: #ccc; font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; background: var(--bg); position: relative; overflow: hidden; padding: 72px 72px 0; margin-bottom: 20px; }
+  .brand { position: absolute; left: 72px; bottom: 44px; font-size: 26px; font-weight: 700; color: var(--sub); letter-spacing: .04em; }
+  .pageno { position: absolute; right: 72px; bottom: 44px; font-size: 26px; font-weight: 700; color: var(--sub); }
+  .tag { display: inline-block; background: var(--ink); color: #fff; font-weight: 900; font-size: 30px; padding: 10px 26px; border-radius: 999px; letter-spacing: .06em; }
+  .date { font-size: 34px; font-weight: 700; color: var(--sub); margin-top: 22px; }
+  h2 { font-size: 64px; font-weight: 900; line-height: 1.2; margin-top: 18px; }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
+  .bgup { background: var(--up); } .bgdown { background: var(--down); } .bgflat { background: var(--flat); }
+
+  /* 1. 表紙 */
+  .cover h1 { font-size: 96px; font-weight: 900; line-height: 1.15; margin-top: 40px; letter-spacing: -.01em; }
+  .cover .sub { font-size: 44px; font-weight: 700; margin-top: 26px; color: var(--sub); line-height: 1.4; }
+  .cover .marker { background: linear-gradient(transparent 62%, #FFD35A 62%); }
+  .tiles { position: absolute; left: 72px; right: 72px; bottom: 120px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .tile { background: var(--card); border-radius: 28px; padding: 30px 26px; border: 3px solid var(--line); }
+  .tile .n { font-size: 30px; font-weight: 700; color: var(--sub); }
+  .tile .v { font-size: 42px; font-weight: 900; margin-top: 8px; }
+  .tile .p { font-size: 54px; font-weight: 900; margin-top: 4px; }
+  .chara { position: absolute; right: 40px; bottom: 360px; width: 420px; height: 420px; object-fit: contain; }
+  .chara.round { border-radius: 50%; border: 10px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.12); width: 380px; height: 380px; object-fit: cover; }
+
+  /* 2. 指数一覧 */
+  .rows { margin-top: 28px; }
+  .row { display: grid; grid-template-columns: 260px 250px 1fr 170px; align-items: center; height: 64px; border-bottom: 2px solid var(--line); font-size: 34px; }
+  .row .nm { font-weight: 900; }
+  .row .cl { font-weight: 700; text-align: right; padding-right: 24px; font-variant-numeric: tabular-nums; }
+  .row .bar { position: relative; height: 30px; }
+  .row .bar::before { content: ""; position: absolute; left: 50%; top: -14px; bottom: -14px; width: 2px; background: #C9BEA9; }
+  .row .bar i { position: absolute; top: 0; height: 30px; border-radius: 6px; }
+  .row .pc { font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
+  .section { font-size: 32px; font-weight: 900; color: var(--sub); margin-top: 34px; }
+
+  /* 3. 理由 */
+  .points { margin-top: 44px; display: flex; flex-direction: column; gap: 30px; }
+  .point { background: var(--card); border-radius: 30px; padding: 36px 40px 38px 150px; position: relative; border: 3px solid var(--line); min-height: 250px; }
+  .point .no { position: absolute; left: 36px; top: 34px; width: 84px; height: 84px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 50px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .point .hd { font-size: 48px; font-weight: 900; line-height: 1.25; }
+  .point .bd { font-size: 34px; font-weight: 500; line-height: 1.6; margin-top: 14px; color: #333C52; }
+
+  /* 4. 日本株 */
+  .jp-top { display: flex; align-items: center; gap: 34px; margin-top: 34px; }
+  .wx { width: 250px; height: 250px; background: var(--card); border-radius: 40px; border: 3px solid var(--line); display: flex; align-items: center; justify-content: center; flex: none; }
+  .wx-label { font-size: 30px; font-weight: 900; color: var(--sub); }
+  .jp-head { font-size: 62px; font-weight: 900; line-height: 1.2; margin-top: 6px; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
+  .num { background: var(--ink); color: #fff; border-radius: 26px; padding: 24px 30px; }
+  .num .k { font-size: 28px; font-weight: 700; opacity: .75; }
+  .num .v { font-size: 50px; font-weight: 900; margin-top: 4px; }
+  .num .v small { font-size: 32px; }
+  .num .up { color: #FF8A8E; } .num .down { color: #8FB4FF; }
+  .summary { font-size: 36px; line-height: 1.65; font-weight: 500; margin-top: 30px; }
+  .winds { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+  .wind { background: var(--card); border-radius: 24px; padding: 22px 26px; border: 3px solid var(--line); }
+  .wind .t { font-size: 30px; font-weight: 900; }
+  .wind ul { list-style: none; margin-top: 8px; }
+  .wind li { font-size: 29px; line-height: 1.55; font-weight: 500; }
+  .wind li::before { content: "・"; }
+  .sectors { margin-top: 24px; font-size: 32px; font-weight: 900; }
+  .sectors span { display: inline-block; background: #FFE7A3; border-radius: 999px; padding: 6px 22px; margin: 0 8px 8px 0; }
+  .disc { position: absolute; left: 72px; right: 72px; bottom: 92px; font-size: 21px; color: var(--sub); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+{% set ix = market.indices %}
+<!-- 1. 表紙 -->
+<section class="slide cover">
+  <span class="tag">NY市場まとめ</span>
+  <div class="date">{{ us_date_label }} の米国市場 → {{ jp_date_label }} の日本株</div>
+  <h1><span class="marker">{{ c.cover_title }}</span></h1>
+  <div class="sub">{{ c.cover_sub }}</div>
+  {% if chara %}<img class="chara {{ 'round' if chara_round }}" src="{{ chara }}">{% endif %}
+  <div class="tiles">
+    {% for q in ix[:3] %}
+    <div class="tile">
+      <div class="n">{{ q.name }}</div>
+      <div class="v">{{ q | close }}</div>
+      <div class="p {{ q | cls }}">{{ q | pct }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="brand">@honne_kabu</div><div class="pageno">1 / 4</div>
+</section>
+
+<!-- 2. 指数一覧 -->
+<section class="slide">
+  <span class="tag">数字でチェック</span>
+  <h2>昨夜のマーケット</h2>
+  <div class="rows">
+    {% for q in ix %}
+    <div class="row">
+      <div class="nm">{{ q.name }}</div>
+      <div class="cl">{{ q | close }}</div>
+      <div class="bar"><i class="{{ q | bgcls }}" style="{{ q | barstyle }}"></i></div>
+      <div class="pc {{ q | cls }}">{{ q | delta }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="section">大きく動いた米大型株</div>
+  <div class="rows" style="margin-top:6px">
+    {% for q in market.stocks | sort(attribute="pct", reverse=True) | list | movers %}
+    <div class="row" style="height:54px;font-size:30px">
+      <div class="nm">{{ q.name }}</div>
+      <div class="cl">{{ q | close }}</div>
+      <div class="bar"><i class="{{ q | bgcls }}" style="{{ q | barstyle }}"></i></div>
+      <div class="pc {{ q | cls }}">{{ q | pct }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="brand">@honne_kabu</div><div class="pageno">2 / 4</div>
+</section>
+
+<!-- 3. 動いた理由 -->
+<section class="slide">
+  <span class="tag">なぜ動いた？</span>
+  <h2>NYが動いた3つの理由</h2>
+  <div class="points">
+    {% for p in c.ny_points[:3] %}
+    <div class="point"><div class="no">{{ loop.index }}</div>
+      <div class="hd">{{ p.head }}</div><div class="bd">{{ p.body }}</div></div>
+    {% endfor %}
+  </div>
+  <div class="brand">@honne_kabu</div><div class="pageno">3 / 4</div>
+</section>
+
+<!-- 4. 今日の日本株 -->
+<section class="slide">
+  <span class="tag">{{ jp_date_label }} の日本株</span>
+  <div class="jp-top">
+    <div class="wx">{{ weather_svg | safe }}</div>
+    <div>
+      <div class="wx-label">今日の地合い予報：{{ c.jp.weather }}</div>
+      <div class="jp-head">{{ c.jp.headline }}</div>
+    </div>
+  </div>
+  <div class="nums">
+    <div class="num"><div class="k">日経先物（CME）</div>
+      <div class="v">{{ "{:,.0f}".format(market.nikkei.futures) }}<small>円</small></div>
+      <div class="k {{ 'up' if market.nikkei.gap > 0 else 'down' }}" style="opacity:1;font-size:30px;font-weight:900">前日終値比 {{ "{:+,.0f}".format(market.nikkei.gap) }}円</div></div>
+    {% set fx = ix | selectattr("symbol", "equalto", "JPY=X") | first %}
+    <div class="num"><div class="k">ドル円</div>
+      <div class="v">{{ "{:.2f}".format(fx.close) }}<small>円</small></div>
+      <div class="k" style="opacity:1;font-size:30px;font-weight:900">{{ "円安" if fx.change > 0 else "円高" }} {{ "{:+.2f}".format(fx.change) }}円</div></div>
+  </div>
+  <div class="summary">{{ c.jp.summary }}</div>
+  <div class="winds">
+    <div class="wind"><div class="t up">追い風</div><ul>{% for t in c.jp.tailwinds[:3] %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    <div class="wind"><div class="t down">向かい風</div><ul>{% for t in c.jp.headwinds[:3] %}<li>{{ t }}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="sectors">注目セクター　{% for s in c.jp.watch_sectors[:3] %}<span>{{ s }}</span>{% endfor %}</div>
+  <div class="disc">※投資助言ではありません。情報提供を目的とした個人の見解で、売買の判断はご自身でお願いします。数値は{{ us_date_label }}終値時点（日経先物は作成時点）。</div>
+  <div class="brand">@honne_kabu</div><div class="pageno">4 / 4</div>
+</section>
+
+</body>
+</html>

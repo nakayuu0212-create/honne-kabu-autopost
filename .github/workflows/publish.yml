@@ -1,0 +1,52 @@
+name: 承認されたら投稿
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  publish:
+    # リポジトリの持ち主が pending-post のIssueに /ok か /ng と書いたときだけ動く
+    if: >-
+      github.event.comment.user.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'pending-post') &&
+      (startsWith(github.event.comment.body, '/ok') || startsWith(github.event.comment.body, '/ng'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      TITLE: ${{ github.event.issue.title }}
+      COMMENT: ${{ github.event.comment.body }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/output
+    steps:
+      - name: 見送り
+        if: startsWith(github.event.comment.body, '/ng')
+        run: |
+          gh issue edit "$ISSUE" -R "$GITHUB_REPOSITORY" --remove-label pending-post
+          gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" -c "見送りました"
+      - uses: actions/checkout@v4
+        if: startsWith(github.event.comment.body, '/ok')
+      - uses: actions/setup-python@v5
+        if: startsWith(github.event.comment.body, '/ok')
+        with:
+          python-version: "3.12"
+      - name: 投稿
+        if: startsWith(github.event.comment.body, '/ok')
+        run: |
+          pip install -q requests
+          DATE=$(echo "$TITLE" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          gh issue view "$ISSUE" --json body -q .body | python scripts/extract_caption.py > caption.txt
+          gh issue edit "$ISSUE" --remove-label pending-post
+          if LINK=$(CAPTION_FILE=caption.txt python -m src.main publish "$DATE"); then
+            gh issue close "$ISSUE" -c "投稿しました: $LINK"
+          else
+            gh issue edit "$ISSUE" --add-label pending-post
+            gh issue comment "$ISSUE" -b "投稿に失敗しました。Actionsのログを確認してください: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            exit 1
+          fi
